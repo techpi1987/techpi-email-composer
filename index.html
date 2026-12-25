@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Techpi Email Composer</title>
+  <link rel="icon" href="icons/icon-32.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://res.cdn.office.net/teams-js/2.60.0/js/MicrosoftTeams.min.js" crossorigin="anonymous"></script>
+</head>
+<body>
+<main>
+  <h1>Techpi Email Composer</h1>
+  <p class="muted">Fill in the details to get a ready-to-edit email. Nothing is sent until you send it from Outlook.</p>
+  <form id="form" class="card">
+    <label for="type">What kind of email?</label>
+    <select id="type"></select>
+    <label for="topic" id="topicLabel"></label>
+    <input id="topic" required maxlength="150">
+    <label for="details">Details, one per line (optional)</label>
+    <textarea id="details" rows="4"></textarea>
+    <div id="whenBox"><label for="when" id="whenLabel"></label><input id="when" maxlength="80" placeholder="Example: Monday at 3 pm"></div>
+    <div class="row">
+      <div><label for="to">Recipient's name</label><input id="to" maxlength="80"></div>
+      <div><label for="from">Your name</label><input id="from" maxlength="80"></div>
+      <div><label for="tone">Tone</label><select id="tone"><option value="professional">Professional</option><option value="friendly">Friendly</option><option value="formal">Formal</option></select></div>
+    </div>
+    <div class="actions"><button>Write email</button></div>
+  </form>
+  <section id="result" class="card" hidden>
+    <label for="subject">Subject</label>
+    <input id="subject">
+    <label for="body">Email</label>
+    <textarea id="body" rows="14"></textarea>
+    <div class="actions"><a class="button" id="openOutlook" target="_blank" rel="noopener" href="#">Open in Outlook</a><button type="button" id="copy" class="secondary">Copy</button></div>
+  </section>
+  <p id="status" role="status"></p>
+  <p class="muted"><a href="privacy.html" target="_blank" rel="noopener">Privacy and terms</a></p>
+</main>
+<script src="app.js"></script>
+<script src="teams.js"></script>
+</body>
+</html>
